@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'main/leaderboards.css' %}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+    <title>leaderboards</title>
+</head>
+<body>
+    <div class="nav">
+        <a href="{%url 'home'%}" title="home">
+            <span class="material-symbols-outlined" id="logo">
+            keyboard_full
+            </span>
+        </a>
+        <a href="#" title="start test">
+            <span class="material-symbols-outlined" id="keyboard-icon">
+            keyboard
+            </span>
+        </a>
+        <a href="#" title="leaderboards">
+            <span class="material-symbols-outlined">
+            crown
+            </span>
+        </a>
+        <a href="https://monkeytype.com/about" title="about">
+            <span class="material-symbols-outlined">
+            info_i
+            </span>
+        </a>
+        <a href="#" title="profile">
+            <span class="material-symbols-outlined">
+            account_box
+            </span>
+        </a>
+        <a href="{% url 'logout' %}" title="logout">
+            <span class="material-symbols-outlined">
+            logout
+        </span>
+        </a>
+    </div>
+    <div class="filter-time">
+        <div id="filter-header">filter by time</div>
+        <div><a href="?time=all" class="time-link">all</a></div>
+        <div ><a href="?time=15" class="time-link">15s</a></div>
+        <div ><a href="?time=30" class="time-link">30s</a></div>
+        <div ><a href="?time=60" class="time-link">60s</a></div>
+    </div>
+    <h1 class="header">HiLCoE Leaderboards</h1>
+    <div class="table" border="1">
+        <table>
+            <tr class="table-header">
+                <td>#</td>
+                <td>name</td>
+                <td>wpm</td>
+                <td>accuracy</td>
+                <td>date</td>
+                <td>time</td>
+            </tr>
+            {% for score in scores %}
+            <tr id="table-data">
+                <td>{{ forloop.counter }}.</td>
+                <td>{{score.user.username}}</td>
+                <td>{{score.wpm}}</td>
+                <td>{{score.accuracy|floatformat:0}}%</td>
+                <td>{{score.date|date:"m-d-Y"}}</td>
+                <td>{{score.time}}s</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
+
